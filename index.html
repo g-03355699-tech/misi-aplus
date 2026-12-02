@@ -56,6 +56,14 @@ sup, sub { font-size: .72em; line-height: 0; }
 .int { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1; margin-right: .1em; }
 .int > span:not(.intg) { font-size: .76em; }
 .int > .intg { margin: -.05em 0; }
+.cv { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.25; margin: 0 .15em;
+  padding: .05em .4em; border-left: 1.5px solid currentColor; border-right: 1.5px solid currentColor; border-radius: .55em; }
+.vec { display: inline-block; position: relative; padding-top: .28em; font-style: italic; font-family: "Times New Roman", "Noto Serif", Georgia, serif; font-size: 1.08em; }
+.vec::before { content: "→"; position: absolute; top: -.42em; left: 0; right: 0; text-align: center; font-size: .78em; font-style: normal; line-height: 1; }
+.bv { font-style: italic; font-family: "Times New Roman", "Noto Serif", Georgia, serif; font-size: 1.1em; text-decoration: underline wavy; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.tbl { border-collapse: collapse; margin: 8px 0; font-size: .95em; }
+.tbl th, .tbl td { border: 1px solid #8089b8; padding: 4px 9px; text-align: center; }
+.tbl th { background: #eef0fb; font-weight: 700; }
 .ev { display: inline-flex; flex-direction: column; vertical-align: middle; font-size: .7em; line-height: 1.25; margin: 0 .25em 0 .08em; }
 
 /* ---------- umum ---------- */
@@ -262,13 +270,17 @@ pre.test { white-space: pre-wrap; font-size: .8rem; }
 <div id="app"></div>
 <canvas id="fx"></canvas>
 <noscript>Permainan ini memerlukan JavaScript.</noscript>
-<script src="js/core.js?v=5"></script>
-<script src="bank/t4b1-fungsi.js?v=5"></script>
-<script src="bank/t4b2-kuadratik.js?v=5"></script>
-<script src="bank/t4b4-indeks-log.js?v=5"></script>
-<script src="bank/t4b5-janjang.js?v=5"></script>
-<script src="bank/t5b2-pembezaan.js?v=5"></script>
-<script src="bank/t5b3-pengamiran.js?v=5"></script>
-<script src="js/app.js?v=5"></script>
+<script src="js/core.js?v=6"></script>
+<script src="bank/t4b1-fungsi.js?v=6"></script>
+<script src="bank/t4b2-kuadratik.js?v=6"></script>
+<script src="bank/t4b4-indeks-log.js?v=6"></script>
+<script src="bank/t4b5-janjang.js?v=6"></script>
+<script src="bank/t4b7-geometri-koordinat.js?v=6"></script>
+<script src="bank/t4b8-vektor.js?v=6"></script>
+<script src="bank/t5b1-sukatan-membulat.js?v=6"></script>
+<script src="bank/t5b2-pembezaan.js?v=6"></script>
+<script src="bank/t5b3-pengamiran.js?v=6"></script>
+<script src="bank/t5b5-kebarangkalian.js?v=6"></script>
+<script src="js/app.js?v=6"></script>
 </body>
 </html>

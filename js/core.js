@@ -5,7 +5,7 @@
    ===================================================================== */
 
 const CONFIG = {
-  VERSION: '0.5',
+  VERSION: '0.6',
   CREDIT_NAME: 'Cikgu Haslinda',
   CREDIT_SCHOOL: 'SM Sains Kuala Selangor',
   EXAM_DATE: '2026-12-17',  // tarikh kertas Matematik Tambahan (TTTT-BB-HH) untuk kiraan hari
@@ -205,6 +205,86 @@ function evalBr(inner, lo, hi) {
 function lg(base, arg) {
   return 'log<sub>' + base + '</sub> ' + arg;
 }
+/* ---------- vektor ---------- */
+/* Vektor lajur (a di atas b). */
+function colv(a, b) {
+  return '<span class="cv"><span>' + a + '</span><span>' + b + '</span></span>';
+}
+/* Nama vektor berarah dengan anak panah di atas, contoh AB. */
+function vecName(name) {
+  return '<span class="vec">' + name + '</span>';
+}
+/* Huruf vektor (condong, bergaris ombak di bawah seperti tulisan tangan). */
+function bv(name) {
+  return '<b class="bv">' + name + '</b>';
+}
+/* Gabungan vektor berpekali integer: vcomb([[3,'i'],[-4,'j']]) = 3i − 4j */
+function vcomb(terms) {
+  let out = '';
+  terms.forEach(function (t) {
+    const c = t[0];
+    if (!c) {
+      return;
+    }
+    const a = Math.abs(c);
+    const body = (a === 1 ? '' : nf(a)) + bv(t[1]);
+    out += out ? (c < 0 ? ' − ' : ' + ') + body : (c < 0 ? '−' : '') + body;
+  });
+  return out || '0';
+}
+function ij(x, y) {
+  return vcomb([[x, 'i'], [y, 'j']]);
+}
+/* Gabungan vektor berpekali pecahan: fcomb([[2,3,'a'],[1,3,'b']]) = (2/3)a + (1/3)b */
+function fcomb(terms) {
+  let out = '';
+  terms.forEach(function (t) {
+    if (!t[0]) {
+      return;
+    }
+    const neg = t[0] * t[1] < 0;
+    const mag = fracH(Math.abs(t[0]), Math.abs(t[1]));
+    const body = (mag === '1' ? '' : mag) + bv(t[2]);
+    out += out ? (neg ? ' − ' : ' + ') + body : (neg ? '−' : '') + body;
+  });
+  return out || '0';
+}
+
+/* ---------- kebarangkalian ---------- */
+function ncr(n, r) {
+  let v = 1;
+  for (let i = 1; i <= r; i++) {
+    v = v * (n - r + i) / i;
+  }
+  return Math.round(v);
+}
+function ncrH(n, r) {
+  return '<sup>' + n + '</sup><i>C</i><sub>' + r + '</sub>';
+}
+/* P(Z > z) bagi taburan normal piawai (ralat kurang daripada 1e-7). */
+function normQ(z) {
+  const t = 1 / (1 + 0.2316419 * Math.abs(z));
+  const d = 0.3989422804014327 * Math.exp(-z * z / 2);
+  const p = d * t * (0.319381530 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+  return z >= 0 ? p : 1 - p;
+}
+function r4(x) {
+  return Math.round(x * 10000) / 10000;
+}
+/* Pecahan π dalam bentuk termudah: piFrac(5, 6) = 5π/6 */
+function piFrac(n, d) {
+  const g = gcd(n, d);
+  n /= g;
+  d /= g;
+  const top = (n === 1 ? '' : n) + 'π';
+  return d === 1 ? top : fr(top, d);
+}
+/* Jadual dua baris (contoh: taburan kebarangkalian). */
+function tableH(head1, row1, head2, row2) {
+  const cells = function (row) { return row.map(function (v) { return '<td>' + v + '</td>'; }).join(''); };
+  return '<table class="tbl"><tr><th>' + head1 + '</th>' + cells(row1) + '</tr><tr><th>' + head2 + '</th>' + cells(row2) + '</tr></table>';
+}
+
 const DYDX = fr('d<i>y</i>', 'd<i>x</i>');
 const D2YDX2 = fr('d<sup>2</sup><i>y</i>', 'd<i>x</i><sup>2</sup>');
 
@@ -278,7 +358,9 @@ if (typeof module !== 'undefined') {
     CONFIG: CONFIG, L: L, TOPICS: TOPICS, BANK: BANK, ERR: ERR, registerTopic: registerTopic,
     ri: ri, pick: pick, nz: nz, shuffle: shuffle, gcd: gcd, nf: nf, pn: pn, sg: sg, fr: fr,
     fracH: fracH, sqrtH: sqrtH, xp: xp, pterms: pterms, poly: poly, lin: lin, xm: xm, seq: seq,
-    lines: lines, ordEn: ordEn, intH: intH, evalBr: evalBr, lg: lg, DYDX: DYDX, D2YDX2: D2YDX2, mcq: mcq,
+    lines: lines, ordEn: ordEn, intH: intH, evalBr: evalBr, lg: lg,
+    colv: colv, vecName: vecName, bv: bv, vcomb: vcomb, ij: ij, fcomb: fcomb, ncr: ncr, ncrH: ncrH,
+    normQ: normQ, r4: r4, piFrac: piFrac, tableH: tableH, DYDX: DYDX, D2YDX2: D2YDX2, mcq: mcq,
     validateQuestion: validateQuestion, makeQuestion: makeQuestion
   };
 }
