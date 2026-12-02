@@ -5,7 +5,10 @@
    ===================================================================== */
 
 const CONFIG = {
-  VERSION: '0.3',
+  VERSION: '0.4',
+  CREDIT_NAME: 'Cikgu Haslinda',
+  CREDIT_SCHOOL: 'SM Sains Kuala Selangor',
+  EXAM_DATE: '2026-12-17',  // tarikh kertas Matematik Tambahan (TTTT-BB-HH) untuk kiraan hari
   // URL aplikasi web Apps Script (berakhir dengan /exec); kosong = tiada penghantaran
   SHEET_URL: 'https://script.google.com/macros/s/AKfycby-SfaIICczCeo9CT7WA1mFWNjbYwRpF0i3xPy6sWxib3TlGRqCHDvUnbokXQlB9RsSWQ/exec',
   // Senarai kelas pada borang log masuk (murid kelas lain boleh pilih "Lain-lain")

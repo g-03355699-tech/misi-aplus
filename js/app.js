@@ -81,6 +81,9 @@
       'Erase all progress on this device? This cannot be undone.'),
     last10: L('10 cubaan terakhir', 'last 10 attempts'),
     board: L('Papan Pendahulu', 'Leaderboard'),
+    by: L('Disediakan oleh', 'Prepared by'),
+    tapStart: L('Ketik di mana-mana untuk mula', 'Tap anywhere to start'),
+    todayMsg: L('Pesanan untuk calon SPM', 'A message for SPM candidates'),
     myClass: L('Kelas saya', 'My class'),
     allClasses: L('Semua kelas', 'All classes'),
     loading: L('Memuatkan…', 'Loading…'),
@@ -120,6 +123,54 @@
     L('Mantap!', 'Awesome!'), L('Terbaik!', 'Brilliant!'), L('Padu!', 'Spot on!'),
     L('Cemerlang!', 'Excellent!'), L('Hebat!', 'Great!')
   ];
+
+  /* Pesanan untuk murid: dipaparkan pada paparan pembuka (rawak) dan pada peta misi (satu sehari). */
+  const MESSAGES = [
+    L('Setiap soalan yang kamu cuba hari ini ialah markah yang kamu selamatkan pada hari peperiksaan.',
+      'Every question you try today is a mark you save on exam day.'),
+    L('Jawapan salah ialah peluang belajar. Baca jalan penyelesaian, kemudian cuba lagi.',
+      'A wrong answer is a chance to learn. Read the worked solution, then try again.'),
+    L('Sedikit setiap hari lebih berkesan daripada banyak pada malam terakhir.',
+      'A little every day works better than a lot on the last night.'),
+    L('Tunjukkan jalan kerja. Langkah yang betul tetap diberi markah walaupun jawapan akhir tersilap.',
+      'Show your working. Correct steps still earn marks even if the final answer slips.'),
+    L('Baca soalan dua kali, jawab sekali. Gariskan apa yang diminta.',
+      'Read the question twice, answer once. Underline what is being asked.'),
+    L('Semak tanda negatif, unit dan bilangan tempat perpuluhan sebelum beralih ke soalan seterusnya.',
+      'Check negative signs, units and decimal places before moving to the next question.'),
+    L('Mulakan dengan soalan yang kamu yakin, kemudian kembali kepada yang lebih mencabar.',
+      'Start with the questions you are sure of, then come back to the tougher ones.'),
+    L('Tidur yang cukup dan sarapan yang baik. Otak yang segar mengira dengan lebih tepat.',
+      'Sleep well and eat a good breakfast. A fresh mind calculates more accurately.'),
+    L('Kamu sudah berusaha sejauh ini. Percaya pada diri sendiri dan teruskan langkah.',
+      'You have worked hard to get this far. Believe in yourself and keep going.'),
+    L('Usaha, doa dan tawakal. Selamat menduduki SPM, cikgu yakin kamu boleh!',
+      'Effort, prayer and trust. All the best for SPM, your teacher believes in you!')
+  ];
+  /* Kiraan hari ke kertas Matematik Tambahan; null selepas tarikh itu berlalu. */
+  function examCountdown() {
+    const p = String(CONFIG.EXAM_DATE || '').split('-');
+    if (p.length !== 3) {
+      return null;
+    }
+    const exam = new Date(+p[0], +p[1] - 1, +p[2]);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const days = Math.round((exam - today) / 86400000);
+    if (days > 1) {
+      return L(days + ' hari lagi ke kertas Matematik Tambahan', days + ' days to the Additional Mathematics paper');
+    }
+    if (days === 1) {
+      return L('Esok kertas Matematik Tambahan. Rehat secukupnya malam ini!', 'The Additional Mathematics paper is tomorrow. Rest well tonight!');
+    }
+    if (days === 0) {
+      return L('Hari ini kertas Matematik Tambahan. Semoga berjaya!', 'The Additional Mathematics paper is today. All the best!');
+    }
+    return null;
+  }
+  function creditLine() {
+    return t('by') + ' <b>' + esc(CONFIG.CREDIT_NAME) + '</b> · ' + esc(CONFIG.CREDIT_SCHOOL);
+  }
 
   /* ------------------------------ keadaan & storan ------------------------------ */
   function blank() {
@@ -830,11 +881,12 @@
       '<label class="f">' + t('idd') + '<input id="f-id" maxlength="80" inputmode="email" autocapitalize="off" placeholder="m-1234567@moe-dl.edu.my" value="' + esc(p.id || '') + '"></label>' +
       '<div class="errmsg" id="f-err"></div>' +
       '<button class="btn pri" data-act="login">' + t('start') + ' 🚀</button></div>' +
-      '<div class="foot">Misi A+ · v' + CONFIG.VERSION + '</div>';
+      '<div class="foot">' + creditLine() + '<br>Misi A+ · v' + CONFIG.VERSION + '</div>';
   };
 
   SCREENS.map = function () {
     const rk = rankInfo();
+    const countdown = examCountdown();
     let h = topbar('🚀 Misi A+', false);
     h += '<div class="card"><div class="player"><div class="avatar">' + rk.icon + '</div><div class="who">' +
       '<div class="nm">' + esc(S.profile.name) + '</div>' +
@@ -847,7 +899,11 @@
       '<div class="stat"><b>🔥 ' + streakNow() + '</b><span>' + t('streak') + '</span></div></div>' +
       '<div class="row" style="margin-top:12px"><button class="btn gold" data-act="report">📊 ' + t('report') + '</button>' +
       (CONFIG.SHEET_URL ? '<button class="btn" style="margin-top:0" data-act="board">🏆 ' + t('board') + '</button>' : '') + '</div>' +
-      (S.queue.length ? syncStatus() : '') + '</div>';
+      (S.queue.length ? syncStatus() : '') +
+      (countdown ? '<div class="count">⏳ ' + tx(countdown) + '</div>' : '') + '</div>' +
+      '<div class="card quote"><div class="small muted">💬 ' + t('todayMsg') + '</div>' +
+      '<div class="qt">“' + tx(MESSAGES[Math.floor(Date.now() / 86400000) % MESSAGES.length]) + '”</div>' +
+      '<div class="by">' + esc(CONFIG.CREDIT_NAME) + '</div></div>';
     [4, 5].forEach(function (form) {
       h += '<div class="sec">' + t('form' + form) + '</div><div class="grid">';
       TOPICS.filter(function (tp) { return tp.form === form; }).forEach(function (tp) {
@@ -860,7 +916,7 @@
       });
       h += '</div>';
     });
-    return h + '<div class="foot">Misi A+ · v' + CONFIG.VERSION + '</div>';
+    return h + '<div class="foot">' + creditLine() + '<br>Misi A+ · v' + CONFIG.VERSION + '</div>';
   };
 
   SCREENS.topic = function () {
@@ -1429,6 +1485,11 @@
       });
     });
     const what = parts[0];
+    if (what === 'splash') {
+      V = { screen: 'map' };
+      render();
+      return;
+    }
     if (['login', 'map', 'report'].indexOf(what) >= 0) {
       if (what === 'login') {
         S.profile = null;
@@ -1508,6 +1569,37 @@
     }
   }
 
+  /* ------------------------------ paparan pembuka ------------------------------ */
+  function runSplash() {
+    const el = document.getElementById('splash');
+    if (!el) {
+      return;
+    }
+    const demoSplash = DEMO.split(',')[0] === 'splash';
+    if (location.hash === '#test' || (DEMO && !demoSplash)) {
+      el.remove();
+      return;
+    }
+    const countdown = examCountdown();
+    document.getElementById('sp-count').textContent = countdown ? '⏳ ' + tx(countdown) : '';
+    document.getElementById('sp-msg').textContent = '“' + tx(MESSAGES[Math.floor(Math.random() * MESSAGES.length)]) + '”';
+    document.getElementById('sp-tap').textContent = t('tapStart');
+    document.getElementById('sp-by').textContent = t('by');
+    if (demoSplash) {
+      return;
+    }
+    const close = function () {
+      el.classList.add('hide');
+      setTimeout(function () { el.remove(); }, 500);
+    };
+    const timer = setTimeout(close, 4000);
+    el.addEventListener('click', function () {
+      clearTimeout(timer);
+      Snd.unlock();      // sentuhan pertama juga menghidupkan bunyi dan muzik
+      close();
+    });
+  }
+
   /* ------------------------------ mula ------------------------------ */
   if (location.hash === '#test') {
     window.__misi = {
@@ -1517,7 +1609,9 @@
   }
   if (DEMO) {
     demo(DEMO);
+    runSplash();
   } else {
+    runSplash();
     V = { screen: S.profile ? 'map' : 'login' };
     render();
     flushQueue();

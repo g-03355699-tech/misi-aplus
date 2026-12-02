@@ -71,12 +71,13 @@ sup, sub { font-size: .72em; line-height: 0; }
 .center { text-align: center; }
 .row { display: flex; gap: 10px; }
 .row > * { flex: 1; }
+.row > .btn { font-size: .93rem; padding: 14px 6px; white-space: nowrap; }
 .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .78rem; font-weight: 700; background: var(--card2); }
 
 /* ---------- log masuk ---------- */
 .hero { text-align: center; padding: 26px 0 14px; }
-.hero .rocket { font-size: 4rem; display: inline-block; animation: float 2.6s ease-in-out infinite; }
-.hero h1 { font-size: 2.1rem; background: linear-gradient(90deg, #ffd23f, #ff7eb3, #5b8cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.rocket { font-size: 4rem; display: inline-block; animation: float 2.6s ease-in-out infinite; }
+.hero h1, #splash h1 { font-size: 2.1rem; background: linear-gradient(90deg, #ffd23f, #ff7eb3, #5b8cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero p { color: var(--mut); margin: 8px 12px 0; }
 label.f { display: block; font-size: .85rem; font-weight: 700; color: var(--mut); margin-bottom: 12px; }
 label.f input, label.f select { display: block; width: 100%; margin-top: 5px; padding: 13px 12px; border-radius: 12px; border: 1px solid var(--line); background: #0f1638; color: var(--txt); font: inherit; font-size: 1rem; }
@@ -196,7 +197,29 @@ label.f select + input { margin-top: 8px; }
 .focus:last-child { border-bottom: 0; }
 .focus .rk { width: 28px; height: 28px; border-radius: 50%; background: var(--bad); display: grid; place-items: center; font-weight: 800; flex: none; font-size: .85rem; }
 .code { word-break: break-all; font-family: Consolas, monospace; font-size: .72rem; background: #0f1638; border-radius: 10px; padding: 10px; max-height: 84px; overflow: auto; color: var(--mut); margin-bottom: 10px; }
-.foot { text-align: center; color: var(--mut); font-size: .74rem; margin-top: 22px; }
+.foot { text-align: center; color: var(--mut); font-size: .74rem; margin-top: 22px; line-height: 1.6; }
+.foot b { color: var(--txt); }
+
+/* ---------- paparan pembuka ---------- */
+#splash { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 24px 22px; text-align: center; background-color: var(--bg); cursor: pointer;
+  background-image: radial-gradient(circle at 15% 8%, rgba(91, 140, 255, .32), transparent 40%),
+    radial-gradient(circle at 88% 22%, rgba(255, 93, 115, .2), transparent 38%),
+    radial-gradient(circle at 50% 100%, rgba(46, 229, 157, .18), transparent 46%);
+  transition: opacity .45s ease, visibility .45s; }
+#splash.hide { opacity: 0; visibility: hidden; }
+.sp-in { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; max-width: 440px; width: 100%; }
+.sp-count { margin-top: 18px; padding: 6px 14px; border-radius: 999px; background: rgba(255, 210, 63, .16); color: var(--gold); font-weight: 800; font-size: .92rem; }
+.sp-count:empty { display: none; }
+.sp-msg { margin-top: 18px; font-size: 1.12rem; line-height: 1.6; font-weight: 600; min-height: 5.4em; display: flex; align-items: center; }
+.sp-bar { width: 70%; height: 8px; border-radius: 4px; background: var(--card2); overflow: hidden; margin-top: 6px; }
+.sp-bar > div { height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, #ffd23f, #ff7eb3, #5b8cff); animation: fill 4s linear forwards; }
+.sp-tap { margin-top: 12px; font-size: .8rem; color: var(--mut); min-height: 1.3em; }
+.sp-credit { display: flex; flex-direction: column; gap: 2px; font-size: .8rem; color: var(--mut); padding-bottom: 6px; }
+.sp-credit b { color: var(--txt); font-size: 1rem; }
+.quote .qt { font-size: 1rem; line-height: 1.6; font-weight: 600; margin: 6px 0; }
+.quote .by { text-align: right; font-size: .82rem; color: var(--mut); }
+.count { margin-top: 12px; padding: 8px 12px; border-radius: 12px; background: rgba(255, 210, 63, .14); color: var(--gold); font-weight: 800; font-size: .88rem; text-align: center; }
 .sync { margin-top: 12px; padding: 9px 12px; border-radius: 12px; font-size: .85rem; font-weight: 700; }
 .sync.ok { background: rgba(46, 229, 157, .12); color: var(--ok); }
 .sync.wait { background: rgba(255, 179, 71, .14); color: var(--warn); }
@@ -215,15 +238,28 @@ pre.test { white-space: pre-wrap; font-size: .8rem; }
 @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
 @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
 @keyframes blink { 50% { opacity: 0; } }
+@keyframes fill { to { width: 100%; } }
 </style>
 </head>
 <body>
+<div id="splash">
+  <div class="sp-in">
+    <div class="rocket">🚀</div>
+    <h1>Misi A+</h1>
+    <div class="pill" style="margin-top:8px">Matematik Tambahan SPM</div>
+    <div class="sp-count" id="sp-count"></div>
+    <div class="sp-msg" id="sp-msg">Menyediakan misi…</div>
+    <div class="sp-bar"><div></div></div>
+    <div class="sp-tap" id="sp-tap"></div>
+  </div>
+  <div class="sp-credit"><span id="sp-by">Disediakan oleh</span><b>Cikgu Haslinda</b><span>SM Sains Kuala Selangor</span></div>
+</div>
 <div id="app"></div>
 <canvas id="fx"></canvas>
 <noscript>Permainan ini memerlukan JavaScript.</noscript>
-<script src="js/core.js?v=3"></script>
-<script src="bank/t4b5-janjang.js?v=3"></script>
-<script src="bank/t5b2-pembezaan.js?v=3"></script>
-<script src="js/app.js?v=3"></script>
+<script src="js/core.js?v=4"></script>
+<script src="bank/t4b5-janjang.js?v=4"></script>
+<script src="bank/t5b2-pembezaan.js?v=4"></script>
+<script src="js/app.js?v=4"></script>
 </body>
 </html>
