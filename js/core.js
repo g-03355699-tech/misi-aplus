@@ -5,7 +5,7 @@
    ===================================================================== */
 
 const CONFIG = {
-  VERSION: '0.6',
+  VERSION: '0.7',
   CREDIT_NAME: 'Cikgu Haslinda',
   CREDIT_SCHOOL: 'SM Sains Kuala Selangor',
   EXAM_DATE: '2026-12-17',  // tarikh kertas Matematik Tambahan (TTTT-BB-HH) untuk kiraan hari
@@ -300,7 +300,7 @@ function mcq(correct, distractors) {
 /* Semakan kesahan satu soalan; pulangkan '' jika sah. */
 function validateQuestion(q, subs) {
   const flat = JSON.stringify(q);
-  if (/undefined|NaN|Infinity|\[object/.test(flat)) {
+  if (/undefined|NaN|Infinity|\[object|§/.test(flat)) {
     return 'teks rosak';
   }
   if (!q.id || !q.q || !subs[q.sub]) {
