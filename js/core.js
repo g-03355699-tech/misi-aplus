@@ -5,7 +5,7 @@
    ===================================================================== */
 
 const CONFIG = {
-  VERSION: '0.4',
+  VERSION: '0.5',
   CREDIT_NAME: 'Cikgu Haslinda',
   CREDIT_SCHOOL: 'SM Sains Kuala Selangor',
   EXAM_DATE: '2026-12-17',  // tarikh kertas Matematik Tambahan (TTTT-BB-HH) untuk kiraan hari
@@ -190,6 +190,21 @@ function ordEn(n) {
   }
   return n + (['th', 'st', 'nd', 'rd'][n % 10] || 'th');
 }
+/* Tanda kamiran; dengan had bawah dan atas jika diberi. */
+function intH(lo, hi) {
+  if (lo === undefined) {
+    return '<span class="intg">∫</span>';
+  }
+  return '<span class="int"><span>' + hi + '</span><span class="intg">∫</span><span>' + lo + '</span></span>';
+}
+/* [ungkapan] dengan had atas dan bawah di sebelah kanan. */
+function evalBr(inner, lo, hi) {
+  return '[' + inner + ']<span class="ev"><span>' + hi + '</span><span>' + lo + '</span></span>';
+}
+/* log asas a bagi x */
+function lg(base, arg) {
+  return 'log<sub>' + base + '</sub> ' + arg;
+}
 const DYDX = fr('d<i>y</i>', 'd<i>x</i>');
 const D2YDX2 = fr('d<sup>2</sup><i>y</i>', 'd<i>x</i><sup>2</sup>');
 
@@ -263,7 +278,7 @@ if (typeof module !== 'undefined') {
     CONFIG: CONFIG, L: L, TOPICS: TOPICS, BANK: BANK, ERR: ERR, registerTopic: registerTopic,
     ri: ri, pick: pick, nz: nz, shuffle: shuffle, gcd: gcd, nf: nf, pn: pn, sg: sg, fr: fr,
     fracH: fracH, sqrtH: sqrtH, xp: xp, pterms: pterms, poly: poly, lin: lin, xm: xm, seq: seq,
-    lines: lines, ordEn: ordEn, DYDX: DYDX, D2YDX2: D2YDX2, mcq: mcq,
+    lines: lines, ordEn: ordEn, intH: intH, evalBr: evalBr, lg: lg, DYDX: DYDX, D2YDX2: D2YDX2, mcq: mcq,
     validateQuestion: validateQuestion, makeQuestion: makeQuestion
   };
 }

@@ -1503,7 +1503,8 @@
       render();
       return;
     }
-    const tp = parts.indexOf('beza') >= 0 ? 'T5B2' : 'T4B5';
+    const tp = parts.filter(function (p) { return !!BANK[p]; })[0] || (parts.indexOf('beza') >= 0 ? 'T5B2' : 'T4B5');
+    const wantId = (parts.filter(function (p) { return p.indexOf('id=') === 0; })[0] || '').slice(3);
     const lv = parts.indexOf('lv2') >= 0 ? 1 : parts.indexOf('lv3') >= 0 ? 2 : 0;
     if (what === 'result') {
       startRound(tp, lv);
@@ -1515,13 +1516,19 @@
       endRound();
       return;
     }
-    /* what = jenis soalan: mcq | num | order | match */
+    /* what = jenis soalan: mcq | num | order | match; atau id=<ID soalan> untuk templat tertentu */
     startRound(tp, lv);
     let gen = null;
+    let kind = what;
     BANK[tp].levels.forEach(function (gens, i) {
       gens.forEach(function (g) {
-        if (!gen && (parts.indexOf('lv2') < 0 && parts.indexOf('lv3') < 0 || i === lv) && g().type === what) {
+        const sample = g();
+        const hit = wantId
+          ? sample.id === wantId
+          : (parts.indexOf('lv2') < 0 && parts.indexOf('lv3') < 0 || i === lv) && sample.type === what;
+        if (!gen && hit) {
           gen = g;
+          kind = sample.type;
           R.lv = i;
         }
       });
@@ -1534,11 +1541,11 @@
     R.i = 2;
     stopTimer();
     if (parts.indexOf('part') >= 0) {
-      if (what === 'num') {
+      if (kind === 'num') {
         R.ui.inp = '-12.5';
-      } else if (what === 'order') {
+      } else if (kind === 'order') {
         R.ui.placed = [R.q.shuf[0], R.q.shuf[1]];
-      } else if (what === 'match') {
+      } else if (kind === 'match') {
         R.ui.pairs = { 0: R.q.rshuf[0], 2: R.q.rshuf[1] };
         R.ui.selL = 1;
       }
@@ -1547,20 +1554,20 @@
     if (parts.indexOf('wrong') >= 0 || parts.indexOf('right') >= 0) {
       const right = parts.indexOf('right') >= 0;
       R.deadline = performance.now() + 40000;
-      if (what === 'mcq') {
+      if (kind === 'mcq') {
         R.q.opts.forEach(function (o, i) {
           if (!!o.ok === right && R.ui.chosen < 0) {
             R.ui.chosen = i;
           }
         });
         settle(right, R.q.opts[R.ui.chosen].err);
-      } else if (what === 'num') {
+      } else if (kind === 'num') {
         R.ui.inp = String(right ? R.q.ans : R.q.ans + 3);
         checkAnswer();
-      } else if (what === 'order') {
+      } else if (kind === 'order') {
         R.ui.placed = right ? R.q.steps.map(function (s, i) { return i; }) : R.q.shuf.slice();
         checkAnswer();
-      } else if (what === 'match') {
+      } else if (kind === 'match') {
         R.q.pairs.forEach(function (p, i) {
           R.ui.pairs[i] = right ? i : (i + 1) % R.q.pairs.length;
         });
