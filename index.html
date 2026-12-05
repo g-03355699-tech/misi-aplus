@@ -232,12 +232,25 @@ label.f select + input { margin-top: 8px; }
 .sp-in { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; max-width: 440px; width: 100%; }
 .sp-count { margin-top: 18px; padding: 6px 14px; border-radius: 999px; background: rgba(255, 210, 63, .16); color: var(--gold); font-weight: 800; font-size: .92rem; }
 .sp-count:empty { display: none; }
+.sp-note { margin-top: 14px; padding: 10px 14px; border-radius: 14px; background: rgba(255, 126, 179, .14); border: 1px solid rgba(255, 126, 179, .55); color: #ffe3ee; font-weight: 800; font-size: 1.02rem; line-height: 1.45; }
 .sp-msg { margin-top: 18px; font-size: 1.12rem; line-height: 1.6; font-weight: 600; min-height: 5.4em; display: flex; align-items: center; }
 .sp-bar { width: 70%; height: 8px; border-radius: 4px; background: var(--card2); overflow: hidden; margin-top: 6px; }
-.sp-bar > div { height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, #ffd23f, #ff7eb3, #5b8cff); animation: fill 4s linear forwards; }
+.sp-bar > div { height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, #ffd23f, #ff7eb3, #5b8cff); animation: fill 10s linear forwards; }
 .sp-tap { margin-top: 12px; font-size: .8rem; color: var(--mut); min-height: 1.3em; }
 .sp-credit { display: flex; flex-direction: column; gap: 2px; font-size: .8rem; color: var(--mut); padding-bottom: 6px; }
 .sp-credit b { color: var(--txt); font-size: 1rem; }
+/* Telefon berskrin pendek: padatkan paparan pembuka supaya semuanya muat tanpa terpotong */
+@media (max-height: 660px) {
+  #splash { padding: 12px 18px; }
+  #splash .rocket { font-size: 2.6rem; }
+  #splash h1 { font-size: 1.8rem; }
+  .sp-note { margin-top: 10px; padding: 8px 12px; font-size: .96rem; }
+  .sp-count { margin-top: 10px; font-size: .86rem; }
+  .sp-msg { margin-top: 10px; font-size: 1.02rem; line-height: 1.5; min-height: 4.6em; }
+  .sp-tap { margin-top: 8px; }
+  .sp-credit { font-size: .74rem; gap: 0; padding-bottom: 2px; }
+  .sp-credit b { font-size: .92rem; }
+}
 .quote .qt { font-size: 1rem; line-height: 1.6; font-weight: 600; margin: 6px 0; }
 .quote .by { text-align: right; font-size: .82rem; color: var(--mut); }
 .count { margin-top: 12px; padding: 8px 12px; border-radius: 12px; background: rgba(255, 210, 63, .14); color: var(--gold); font-weight: 800; font-size: .88rem; text-align: center; }
@@ -269,6 +282,7 @@ pre.test { white-space: pre-wrap; font-size: .8rem; }
     <h1>Misi A+</h1>
     <div class="school">SM Sains Kuala Selangor</div>
     <div class="pill" style="margin-top:8px">Matematik Tambahan SPM</div>
+    <div class="sp-note">💌 Cikgu buat ni khas untuk Dexterity. Siapa tak cuba dia rugi!!</div>
     <div class="sp-count" id="sp-count"></div>
     <div class="sp-msg" id="sp-msg">Menyediakan misi…</div>
     <div class="sp-bar"><div></div></div>
@@ -279,26 +293,26 @@ pre.test { white-space: pre-wrap; font-size: .8rem; }
 <div id="app"></div>
 <canvas id="fx"></canvas>
 <noscript>Permainan ini memerlukan JavaScript.</noscript>
-<script src="js/core.js?v=12"></script>
-<script src="js/tips.js?v=12"></script>
-<script src="bank/t4b1-fungsi.js?v=12"></script>
-<script src="bank/t4b2-kuadratik.js?v=12"></script>
-<script src="bank/t4b3-sistem-persamaan.js?v=12"></script>
-<script src="bank/t4b4-indeks-log.js?v=12"></script>
-<script src="bank/t4b5-janjang.js?v=12"></script>
-<script src="bank/t4b6-hukum-linear.js?v=12"></script>
-<script src="bank/t4b7-geometri-koordinat.js?v=12"></script>
-<script src="bank/t4b8-vektor.js?v=12"></script>
-<script src="bank/t4b9-penyelesaian-segi-tiga.js?v=12"></script>
-<script src="bank/t4b10-nombor-indeks.js?v=12"></script>
-<script src="bank/t5b1-sukatan-membulat.js?v=12"></script>
-<script src="bank/t5b2-pembezaan.js?v=12"></script>
-<script src="bank/t5b3-pengamiran.js?v=12"></script>
-<script src="bank/t5b4-pilih-atur-gabungan.js?v=12"></script>
-<script src="bank/t5b5-kebarangkalian.js?v=12"></script>
-<script src="bank/t5b6-trigonometri.js?v=12"></script>
-<script src="bank/t5b7-pengaturcaraan-linear.js?v=12"></script>
-<script src="bank/t5b8-kinematik.js?v=12"></script>
-<script src="js/app.js?v=12"></script>
+<script src="js/core.js?v=13"></script>
+<script src="js/tips.js?v=13"></script>
+<script src="bank/t4b1-fungsi.js?v=13"></script>
+<script src="bank/t4b2-kuadratik.js?v=13"></script>
+<script src="bank/t4b3-sistem-persamaan.js?v=13"></script>
+<script src="bank/t4b4-indeks-log.js?v=13"></script>
+<script src="bank/t4b5-janjang.js?v=13"></script>
+<script src="bank/t4b6-hukum-linear.js?v=13"></script>
+<script src="bank/t4b7-geometri-koordinat.js?v=13"></script>
+<script src="bank/t4b8-vektor.js?v=13"></script>
+<script src="bank/t4b9-penyelesaian-segi-tiga.js?v=13"></script>
+<script src="bank/t4b10-nombor-indeks.js?v=13"></script>
+<script src="bank/t5b1-sukatan-membulat.js?v=13"></script>
+<script src="bank/t5b2-pembezaan.js?v=13"></script>
+<script src="bank/t5b3-pengamiran.js?v=13"></script>
+<script src="bank/t5b4-pilih-atur-gabungan.js?v=13"></script>
+<script src="bank/t5b5-kebarangkalian.js?v=13"></script>
+<script src="bank/t5b6-trigonometri.js?v=13"></script>
+<script src="bank/t5b7-pengaturcaraan-linear.js?v=13"></script>
+<script src="bank/t5b8-kinematik.js?v=13"></script>
+<script src="js/app.js?v=13"></script>
 </body>
 </html>

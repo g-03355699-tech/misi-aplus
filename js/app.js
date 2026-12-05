@@ -1653,7 +1653,12 @@
       el.classList.add('hide');
       setTimeout(function () { el.remove(); }, 500);
     };
-    const timer = setTimeout(close, 4000);
+    const seconds = CONFIG.SPLASH_SECONDS || 10;
+    const bar = el.querySelector('.sp-bar > div');
+    if (bar) {
+      bar.style.animationDuration = seconds + 's';
+    }
+    const timer = setTimeout(close, seconds * 1000);
     el.addEventListener('click', function () {
       clearTimeout(timer);
       Wake.request();

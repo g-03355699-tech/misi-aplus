@@ -5,7 +5,7 @@
    ===================================================================== */
 
 const CONFIG = {
-  VERSION: '1.4',
+  VERSION: '1.5',
   CREDIT_NAME: 'Cikgu Haslinda',
   CREDIT_TITLE: L('Ketua Panitia Matematik Tambahan', 'Head of the Additional Mathematics Panel'),
   CREDIT_SCHOOL: 'SM Sains Kuala Selangor',
@@ -15,6 +15,7 @@ const CONFIG = {
   SHEET_URL: 'https://script.google.com/macros/s/AKfycby-SfaIICczCeo9CT7WA1mFWNjbYwRpF0i3xPy6sWxib3TlGRqCHDvUnbokXQlB9RsSWQ/exec',
   // Senarai kelas pada borang log masuk (murid kelas lain boleh pilih "Lain-lain")
   CLASSES: ['5 BERLIAN', '5 DELIMA', '5 INTAN', '5 MUTIARA', '5 NILAM'],
+  SPLASH_SECONDS: 10,       // tempoh paparan pembuka (saat); murid boleh ketik untuk terus mula
   ROUND: 6,                 // bilangan soalan setiap misi
   LIVES: 3,                 // nyawa setiap misi
   TIME: [120, 240, 420]     // had masa (saat) setiap soalan: Asas, Sederhana, KBAT
