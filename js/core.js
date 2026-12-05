@@ -5,9 +5,11 @@
    ===================================================================== */
 
 const CONFIG = {
-  VERSION: '1.2',
+  VERSION: '1.3',
   CREDIT_NAME: 'Cikgu Haslinda',
+  CREDIT_TITLE: L('Ketua Panitia Matematik Tambahan', 'Head of the Additional Mathematics Panel'),
   CREDIT_SCHOOL: 'SM Sains Kuala Selangor',
+  COPYRIGHT_YEAR: 2026,
   EXAM_DATE: '2026-12-17',  // tarikh kertas Matematik Tambahan (TTTT-BB-HH) untuk kiraan hari
   // URL aplikasi web Apps Script (berakhir dengan /exec); kosong = tiada penghantaran
   SHEET_URL: 'https://script.google.com/macros/s/AKfycby-SfaIICczCeo9CT7WA1mFWNjbYwRpF0i3xPy6sWxib3TlGRqCHDvUnbokXQlB9RsSWQ/exec',

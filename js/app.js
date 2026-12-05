@@ -170,7 +170,8 @@
     return null;
   }
   function creditLine() {
-    return t('by') + ' <b>' + esc(CONFIG.CREDIT_NAME) + '</b> · ' + esc(CONFIG.CREDIT_SCHOOL);
+    return t('by') + ' <b>' + esc(CONFIG.CREDIT_NAME) + '</b><br>' + esc(CONFIG.CREDIT_TITLE[S.lang]) +
+      '<br>© ' + CONFIG.COPYRIGHT_YEAR + ' ' + esc(CONFIG.CREDIT_SCHOOL);
   }
 
   /* ------------------------------ keadaan & storan ------------------------------ */
@@ -901,6 +902,7 @@
     const other = !!p.lain || (!!p.kelas && CONFIG.CLASSES.indexOf(p.kelas) < 0);
     return '<div class="top"><div class="ttl"></div>' + toggles() + '</div>' +
       '<div class="hero"><div class="rocket">🚀</div><h1>Misi A+</h1>' +
+      '<div class="school">' + esc(CONFIG.CREDIT_SCHOOL) + '</div>' +
       '<div class="pill" style="margin-top:8px">' + t('subject') + '</div><p>' + t('tagline') + '</p></div>' +
       '<div class="card">' +
       '<label class="f">' + t('name') + '<input id="f-name" maxlength="60" autocomplete="name" value="' + esc(p.name || '') + '"></label>' +
@@ -1626,6 +1628,7 @@
     document.getElementById('sp-msg').textContent = '“' + tx(MESSAGES[Math.floor(Math.random() * MESSAGES.length)]) + '”';
     document.getElementById('sp-tap').textContent = t('tapStart');
     document.getElementById('sp-by').textContent = t('by');
+    document.getElementById('sp-title').textContent = CONFIG.CREDIT_TITLE[S.lang];
     if (demoSplash) {
       return;
     }
