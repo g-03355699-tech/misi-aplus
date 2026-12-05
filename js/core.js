@@ -5,7 +5,7 @@
    ===================================================================== */
 
 const CONFIG = {
-  VERSION: '1.1',
+  VERSION: '1.2',
   CREDIT_NAME: 'Cikgu Haslinda',
   CREDIT_SCHOOL: 'SM Sains Kuala Selangor',
   EXAM_DATE: '2026-12-17',  // tarikh kertas Matematik Tambahan (TTTT-BB-HH) untuk kiraan hari

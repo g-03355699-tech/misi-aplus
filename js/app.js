@@ -367,10 +367,38 @@
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) {
       Snd.music(false);
-    } else if (S.music && !DEMO) {
-      Snd.music(true);
+    } else {
+      Wake.request();
+      if (S.music && !DEMO) {
+        Snd.music(true);
+      }
     }
   });
+
+  /* ------------------------------ skrin kekal menyala ------------------------------ */
+  /* Screen Wake Lock: skrin tidak malap atau terkunci selagi halaman ini kelihatan.
+     Pelayar melepaskan kunci apabila halaman disembunyikan, jadi ia diminta semula
+     apabila murid kembali. Pelayar yang tidak menyokongnya diabaikan tanpa ralat. */
+  const Wake = (function () {
+    let lock = null;
+    let pending = false;
+    function request() {
+      if (!navigator.wakeLock || lock || pending || document.hidden) {
+        return;
+      }
+      pending = true;
+      navigator.wakeLock.request('screen').then(function (sentinel) {
+        pending = false;
+        lock = sentinel;
+        sentinel.addEventListener('release', function () {
+          lock = null;
+        });
+      }).catch(function () {
+        pending = false;       // contohnya mod jimat bateri; cuba lagi pada sentuhan berikutnya
+      });
+    }
+    return { request: request };
+  })();
 
   /* ------------------------------ konfeti ------------------------------ */
   const FX = (function () {
@@ -1418,6 +1446,7 @@
       return;
     }
     Snd.unlock();
+    Wake.request();
     const act = el.dataset.act;
     if (['opt', 'check', 'next', 'place', 'mr', 'sfx', 'login'].indexOf(act) < 0) {
       Snd.play('tap');
@@ -1607,6 +1636,7 @@
     const timer = setTimeout(close, 4000);
     el.addEventListener('click', function () {
       clearTimeout(timer);
+      Wake.request();
       Snd.unlock();      // sentuhan pertama juga menghidupkan bunyi dan muzik
       close();
     });
@@ -1619,6 +1649,7 @@
       state: function () { return S; }
     };
   }
+  Wake.request();
   if (DEMO) {
     demo(DEMO);
     runSplash();
