@@ -5,7 +5,7 @@
    ===================================================================== */
 
 const CONFIG = {
-  VERSION: '1.0',
+  VERSION: '1.1',
   CREDIT_NAME: 'Cikgu Haslinda',
   CREDIT_SCHOOL: 'SM Sains Kuala Selangor',
   EXAM_DATE: '2026-12-17',  // tarikh kertas Matematik Tambahan (TTTT-BB-HH) untuk kiraan hari
@@ -15,7 +15,7 @@ const CONFIG = {
   CLASSES: ['5 BERLIAN', '5 DELIMA', '5 INTAN', '5 MUTIARA', '5 NILAM'],
   ROUND: 6,                 // bilangan soalan setiap misi
   LIVES: 3,                 // nyawa setiap misi
-  TIME: [90, 150, 240]      // had masa (saat) setiap soalan: Asas, Sederhana, KBAT
+  TIME: [120, 240, 420]     // had masa (saat) setiap soalan: Asas, Sederhana, KBAT
 };
 
 /* Teks dwibahasa: L('BM', 'EN'). Jika EN tiada, teks yang sama digunakan. */

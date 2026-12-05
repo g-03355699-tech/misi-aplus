@@ -31,6 +31,7 @@
     level: L('Aras', 'Level'),
     perQ: L('soalan', 'questions'),
     secEach: L('s setiap soalan', 's per question'),
+    minEach: L('min setiap soalan', 'min per question'),
     lockedHint: L('Dapatkan 1 bintang pada aras sebelumnya', 'Earn 1 star on the previous level'),
     mastery: L('Penguasaan subtopik', 'Subtopic mastery'),
     notTried: L('belum dicuba', 'not attempted'),
@@ -223,6 +224,10 @@
   function dayKey(offset) {
     const d = new Date(Date.now() + (offset || 0) * 86400000);
     return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  /* Had masa setiap soalan: dalam minit jika genap, selainnya dalam saat. */
+  function timeLabel(sec) {
+    return sec % 60 === 0 ? sec / 60 + ' ' + t('minEach') : sec + ' ' + t('secEach');
   }
   function clock(sec) {
     const s = Math.ceil(sec);
@@ -930,7 +935,7 @@
       h += '<button class="lvl ' + (open ? '' : 'locked') + '" ' + (open ? 'data-act="play" data-v="' + i + '"' : 'disabled') + '>' +
         '<span class="n">' + (open ? lvl.icon : '🔒') + '</span><span class="info"><b>' + t('level') + ' ' + (i + 1) + ' · ' + tx(lvl.name) + '</b>' +
         '<span class="small muted">' + (open
-          ? CONFIG.ROUND + ' ' + t('perQ') + ' · ' + CONFIG.TIME[i] + ' ' + t('secEach') + (best ? ' · 🏆 ' + best : '')
+          ? CONFIG.ROUND + ' ' + t('perQ') + ' · ' + timeLabel(CONFIG.TIME[i]) + (best ? ' · 🏆 ' + best : '')
           : t('lockedHint')) + '</span></span>' +
         '<span class="stars">' + starRow(stars[i] || 0) + '</span></button>';
     });
