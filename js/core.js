@@ -5,7 +5,7 @@
    ===================================================================== */
 
 const CONFIG = {
-  VERSION: '1.3',
+  VERSION: '1.4',
   CREDIT_NAME: 'Cikgu Haslinda',
   CREDIT_TITLE: L('Ketua Panitia Matematik Tambahan', 'Head of the Additional Mathematics Panel'),
   CREDIT_SCHOOL: 'SM Sains Kuala Selangor',

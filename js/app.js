@@ -62,6 +62,9 @@
     again: L('Main lagi', 'Play again'),
     nextLevel: L('Aras seterusnya', 'Next level'),
     toMap: L('Peta misi', 'Mission map'),
+    tipTitle: L('Tip menjawab kertas SPM', 'SPM exam tips'),
+    tipTopic: L('Topik ini', 'This topic'),
+    tipExam: L('Teknik menjawab', 'Exam technique'),
     answered: L('Soalan dijawab', 'Questions answered'),
     accuracy: L('Ketepatan', 'Accuracy'),
     missions: L('Misi', 'Missions'),
@@ -178,7 +181,7 @@
   function blank() {
     return {
       v: 1, lang: 'bm', sfx: true, music: true, profile: null, xp: 0, rounds: 0,
-      stars: {}, best: {}, log: [], streak: { d: '', n: 0 }, badges: [], queue: []
+      stars: {}, best: {}, log: [], streak: { d: '', n: 0 }, badges: [], queue: [], tipIdx: 0
     };
   }
   function load() {
@@ -825,6 +828,15 @@
       S.streak.d = dayKey(0);
     }
     const badges = newBadges(stars);
+    /* Tip SPM: hanya apabila aras dilepasi. Tip topik ikut aras; teknik menjawab bergilir-gilir. */
+    let tip = null;
+    if (!failed && typeof TIPS !== 'undefined') {
+      tip = {
+        topic: (TIPS.topics[R.tp] || [])[R.lv] || null,
+        exam: TIPS.general[(S.tipIdx || 0) % TIPS.general.length]
+      };
+      S.tipIdx = (S.tipIdx || 0) + 1;
+    }
     const topicInfo = TOPICS.filter(function (x) { return x.id === R.tp; })[0];
     S.queue.push({
       rid: newRid(), ts: new Date().toISOString(), name: S.profile.name, kelas: S.profile.kelas, id: S.profile.id,
@@ -851,7 +863,7 @@
     });
     V = {
       screen: 'result', tp: R.tp, lv: R.lv, failed: failed, stars: stars, ok: R.ok, score: R.score,
-      xp: xp, maxCombo: R.maxCombo, badges: badges, weak: weak,
+      xp: xp, maxCombo: R.maxCombo, badges: badges, weak: weak, tip: tip,
       unlocked: !hadNext && R.lv < 2 && levelOpen(R.tp, R.lv + 1)
     };
     render(true);
@@ -1129,6 +1141,11 @@
       '<div class="stat"><b>' + V.score + '</b><span>' + t('scoreL') + '</span></div>' +
       '<div class="stat"><b>🔥 ' + V.maxCombo + '</b><span>' + t('maxCombo') + '</span></div>' +
       '<div class="stat"><b>+' + V.xp + '</b><span>XP</span></div></div></div>';
+    if (V.tip) {
+      h += '<div class="card tips"><div class="tips-h">💡 ' + t('tipTitle') + '</div>' +
+        (V.tip.topic ? '<div class="tip"><span class="pill">📘 ' + t('tipTopic') + '</span><p>' + tx(V.tip.topic) + '</p></div>' : '') +
+        '<div class="tip"><span class="pill">📝 ' + t('tipExam') + '</span><p>' + tx(V.tip.exam) + '</p></div></div>';
+    }
     if (V.badges.length) {
       h += '<div class="card center"><div class="small muted" style="margin-bottom:6px">' + t('newBadge') + '</div>' +
         V.badges.map(function (b) {
